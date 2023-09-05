@@ -1,0 +1,23 @@
+## PTEntities
+
+A layer corresponding to one of the Entities defined in the LDTK project. It maintains an array of Dictionaries, one for each Entity instance in the level/world. Entities are grid-aligned, but can be more than 1 cell wide and/or high.
+
+`entities :Dictionary[]`
+
+After level load, each entity's dictionary has:
+
+- `cell :Vector2i` (pivot cell)
+- `width :int` (in cells)
+- `height :int` (in cells)
+- and any defined fields, keyed on their identifier, of the following types (single or array):
+  - `:boolean`
+  - `:int`
+  - `:float`
+  - `:string`
+  - `:Vector2i` (cell coordinate)
+
+with values as defined on the entities in each level. I will implement other value types as needed.
+
+You can add other state to the entity's dictionary in your scripts, and it will all be saved to the undo stack before each turn (alongside the context and all the other Layers' data).
+
+Note: unlike PTTiles, PTEntities layers don't render anything. They can be useful to establish relationships between different tiles/cells, or to define regions in a level. For example, the Crate Cables example uses them to link gates with the various targets that need to be active for the gate to open.

@@ -1,0 +1,18 @@
+## PTCamera
+
+A custom Camera2d node scripted to operate with various behaviors. It operates as any other PuzzleTreeNode, storing target pos/zoom on late update (or undo/reset) and moving towards target on each \_process update.
+
+PuzzleTree will automatically create a PTCamera node the first time an LDTK project is loaded.
+
+### Properties
+
+- `Tile Size`: used to correctly position the camera within the game grid. It should match the size of tiles in your tileset
+- `Mode`:
+  - `auto`: fit the current level into the window
+  - `scripted`: camera follows the position defined at `context.camera_pos` (cell position). other properties below further modify this behavior.
+- `Target Size`: the 'zoom level' of the camera.
+- `Eased Follow`: whether the camera should elastically follow the `camera_pos`, or snap there immediately
+- `Camera Speed`: how quickly the camera should elastically follow the `camera pos`
+- `Snap Size`: snap the camera to a sparse grid of positions, with the distance (in tiles) between positions defined by the Snap Size. This can be used to get a camera that 'flicks' between level screens that are laid out in a regular grid (using the GridVania LDTK project format, for example).
+
+There are also a handful of properties for configuring screen shake.

@@ -1,0 +1,6 @@
+
+## PTMovement
+
+A script node that can track queued movements of tiles in the grid (tilemap and cell pair). During its frame_update, it will try to apply as many movements as it can, without creating overlapping tiles in the move's specified collision layers.
+
+Currently it very basic and un-optimized, but it gets the job done and is a quick way to get a little guy moving around in your grid.
