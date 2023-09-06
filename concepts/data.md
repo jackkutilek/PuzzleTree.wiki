@@ -1,35 +1,49 @@
-### Engine-set Reserved Keys
+# The Game State
 
-`context.frame_key`: on frame updates, this value will be the reason for the update: the pressed key, the released key, or 'again'. Compare with the constants on [Inputs](#inputs) to determine the update reason in your scripts.
+All game state that gets tracked by the undo system is stored within three places:
 
-`context.pressed_keys`: an array of [Directions](#directions) of keys that are pressed for the current turn.
+- tile layers,
+- entities layers,
+- and the `context` dictionary object.
 
-`context.is_repeat_turn`: this is `true` when the running turn is a 'repeat turn' - triggered by a held key press.
+Tiles are the primary data, while the entities and `context` are Dictionaries which can be used to hold additional state to facilitate updating the tile grid. This works best when the data in the dictionaries are simple (non-object) built-in types (or sub-arrays and sub-dictionaries with simple built-in types).
 
-`context.mouse_cell`: the cell that the mouse currently points to.
+Tiles and Entities are initialized with level data on each leve load, and can be retrieved by name or path from the scene tree.
 
-`context.mouse_is_down`: this is `true` when the mouse button is down.
+The `context` starts out blank, and is passed to every PuzzeTree update method on your script nodes.
 
-### Script-set Reserved Keys
+# Context
 
-`context.again`: you can queue another turn with no input by setting this to `true`.
+The key `frame` on the `context` Dictionary is reserved for engine use. It contains a dictionary, and is defined for your scripts to communicate with the PTEngine and for the PTEngine to communicate with your scripts! It will always exist as an entry on the `context` Dictionary, and includes some data set by the engine to describe the current frame, and some data to be set by your scripts to enable directing the engine in certain ways. See [frame](frame.md) for specifics.
 
-`context.cancel`: set to `true` to stop processing this turn after the current node, and cancel any queued again turns. nothing gets added to the undo history.
+Otherwise, the context dictionary is for you to use however you please. I like to group data for each script node into named sub-dictionaries on the context.
 
-`context.finish_frame_early`: set to `true` to stop updating any more nodes (including late updates), and finish the frame. An again frame can still happen afterwards, before the turn ends.
+# PTTiles
 
-`context.winning`: set to `true` when the level is considered completed. (tip: Consider making your final node be a 'win-check' node that looks for the win condition as the final late update.)
+A tile grid which allows multiple tiles (and multiple copies of tiles) to be stacked in each cell. It is implemented as a wrapper node around the built-in TileMap node.
 
-`context.checkpoint`: set to `true` to set a checkpoint at the end of this turn. This makes reset load this turn's end state instead of the state from after the level load (and initial update).
+Any tile stacked in a cell may be rotated to face any of the 4 directions. The default is UP; you draw each tile facing UP in your TileSet image.
 
-`context.force_release_keys`: an array of key [Directions](#directions) to 'force release' at the end of the frame, without queuing a release turn. This will also prevent key repeats, since the engine will think the key is not pressed anymore.
+See the [reference](/reference/nodes/PTTiles.md) for more details.
 
-`context.force_release_all_keys`: set to `true` to force release all keys at the end of this frame. This is just shorthand for adding `Directions.ALL_DIRS` to `context.force_release_keys`.
+## Project-Synced Layers
 
-`context.force_release_mouse`: set to `true` to force release the mouse button at the end of this frame, without queuing a release turn.
+PTTiles will be automatically created from Tiles or Auto-layer layers in the LDTK project. When you switch levels, these layers will be set to their layout in the new level.
 
-`context.no_save`: set to `true` to prevent saving the results of this turn in the undo stack. Useful for turns that animate certain visual feedback (when you can't move into a wall, etc.) without polluting the undo stack with superficial state changes.
+PuzzleTree project definitions don't support rotated tiles, but you can rotate tiles that have been stacked into the live grid.
 
-`context.again_interval`: use this to dynamically change the game's `again_interval`
+## Additional Layers
 
-`context.key_repeat_interval`: use this to dynamically change the game's `key_repeat_interval`
+You can define additional tile layers in your Godot scene by adding new instances of the PTTiles node as descendents of a PTGame, though you will have to initialize their texture source and tile size yourself. To simplify this process, PTTiles have a method to copy these settings from another LDTK-generated PTTiles, if you want to re-use the same tileset. You can copy these settings in the node's `_ready` method.
+
+# PTEntities
+
+Entities provide a way to store non-tile data in levels in your project. This is useful for establishing relationships between tiles in a level, and many other things.
+
+Entities work similarly to the `context` dictionary, except they are initialized with level data on level load. You can modify the entity dictionaries however you like during frame updates, and all changes will be tracked by the undo system.
+
+Entities can only be defined in LDTK projects.
+
+Each entity type in LDTK has a matching layer node in PuzzleTree. Upon loading a level in PuzzleTree, the PTEntities node's `entities` property is initialized with dicionaries describing each entity of the layer's type which is defined in that level. Each description has a cell coordinate, size, and any other data that you define on it.
+
+See the [reference](/reference/nodes/PTEntities.md) for more details.

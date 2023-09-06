@@ -6,9 +6,9 @@
 
 ## [Data](concepts/data.md)
 
-## [Projects](concepts/projects.md)
-
 ## [Scripting](concepts/scripting.md)
+
+## [Projects](concepts/projects.md)
 
 # Reference
 
@@ -26,17 +26,21 @@
 
 ### [PTMovement](reference/nodes/PTMovement.md)
 
+## Statics
+
+### [Directions](reference/statics/directions.md)
+
+### [Inputs](reference/statics/inputs.md)
+
+### [logger](reference/statics/logger.md)
+
+### [PTTileSets](reference/statics/PTTileSets.md)
+
 ## Projects
 
 ### [LDTK](reference/projects/LDTK.md)
 
 ### [Text File](reference/projects/text-file.md)
-
-## Utilities
-
-### [Directions](reference/utilities/directions.md)
-
-### [Inputs](reference/utilities/inputs.md)
 
 ---
 
