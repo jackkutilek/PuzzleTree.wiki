@@ -8,7 +8,9 @@ Frames can request an update to happen again, which queues an 'again frame' to b
 
 Inputs are buffered, so any input received during a turn will start a new turn once all again frames have finished. The wait time between again frames will automatically shorten to get through long input queues in a timely manner.
 
-Key repeat is also built in. Holding a key down will fire repeated turns at a specified interval, until the key is released.
+Key repeat is built in. Holding a key down will fire repeated turns at a specified interval, until the key is released.
+
+Realtime Turns can be scheduled to run at a regular interval of your choice.
 
 A sample turn execution:
 
@@ -19,18 +21,6 @@ input((input)) --> frame1[frame<br>updates] --> render1[render] --> again1{again
 
 ```
 
-The `again interval` and `key repeat interval` can be configured on the [`PTGame`](/reference/nodes/PTGame.md) node. You can also specify if you want Turns run on key release events in addition to the usual key press events.
+The `again interval`, `key repeat interval`, and `realtime interval` can be configured on the [`PTGame`](/reference/nodes/PTGame.md) node. You can also specify if you want Turns run on key release events in addition to the usual key press events.
 
-Key release Turns do not save to the undo stack. Their changes are treated as a continuation of the previous Turn. This is also true for Mouse move and Mouse release Turns.
-
-# The Game State
-
-All game state that gets tracked by the undo system is stored within three places:
-
-- tile layers,
-- entities layers,
-- and the `context` dictionary object.
-
-Tiles are the primary data, while the entities and `context` are Dictionaries which can be used to hold additional state that facilitates processing/updating/transforming/evolving/playing the tile grid. The `context` starts out blank, while entities get pre-loaded with certain properties defined in the LDTK project.
-
-There are some reserved keys on the `context` Dictionary. They are used to communicate with the PTEngine from your scripts, and for the engine to communicate with your scripts! They will always exist as entries on the `context` Dictionary.
+Key release Turns do not save to the undo stack. Their changes are treated as a continuation of the previous Turn. This is also true for Mouse move, Mouse release, and Realtime Turns.
