@@ -44,7 +44,7 @@ The first line is the name of the level.
 
 `levelName`
 
-The remaining lines describe the layout of the level, using characters defined in the LEGEND.
+The remaining lines describe the layout of the level, using characters defined in the LEGEND. Spaces are parsed as empty cells.
 
 ```
 ccc

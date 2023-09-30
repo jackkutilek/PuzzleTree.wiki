@@ -32,15 +32,11 @@
 
 ### [Inputs](reference/statics/inputs.md)
 
-### [logger](reference/statics/logger.md)
-
-### [PTTileSets](reference/statics/PTTileSets.md)
-
 ## Projects
 
 ### [LDTK](reference/projects/LDTK.md)
 
-### [Text File](reference/projects/text-file.md)
+### [Text-based PTP](reference/projects/text-based.md)
 
 <br>
 <br>

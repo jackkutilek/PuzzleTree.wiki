@@ -1,6 +1,6 @@
 # What is PuzzleTree?
 
-PuzzleTree is a toolkit for making 2D tile-based turn-based games in Godot. It takes significant inspiration from PuzzleScript (http://puzzlescript.net), and integrates with LDTK projects (https://ldtk.io) for tileset and level design. Sounds are left up to you, but consider using GodotSfxr ([https://github.com/tomeyro/godot-sfxr](https://github.com/tomeyro/godot-sfxr)) to keep that PuzzleScript feeling!
+PuzzleTree is a toolkit for making 2D tile-based turn-based games in Godot. It takes significant inspiration from PuzzleScript (http://puzzlescript.net), and optionally integrates with LDTK projects (https://ldtk.io) for tileset and level design. Sounds are left up to you, but consider using GodotSfxr ([https://github.com/tomeyro/godot-sfxr](https://github.com/tomeyro/godot-sfxr)) to keep that PuzzleScript feeling!
 
 The goal is to enable a similar design and development experience to making a game in PuzzleScript, but with the added flexibility of a full game engine. Like PuzzleScript, the tiles are the data, turns happen in response to input, and you define how the tile grid changes each turn. Unlike PuzzleScript, it does not have a pattern-based rules system. However, there are some utility classes that you can use to help automate some behaviors, like movement and camera control.
 
